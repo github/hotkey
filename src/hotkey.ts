@@ -52,9 +52,9 @@ export function eventToHotkeyString(
     const altNormalizedKey =
       hotkeyString.includes('Alt') && matchApplePlatform.test(platform) ? macosSymbolLayerKeys[key] ?? key : key
 
-    // macOS may report lowercase letters when a modifier and `Shift` are held.
+    // MacOS outputs lowercase characters when `Command+Shift` is held, so we map them back to uppercase if we can
     const shiftNormalizedKey =
-      shiftKey && (ctrlKey || altKey || metaKey) && matchApplePlatform.test(platform)
+      hotkeyString.includes('Shift') && matchApplePlatform.test(platform)
         ? macosUppercaseLayerKeys[altNormalizedKey] ?? altNormalizedKey
         : altNormalizedKey
 
