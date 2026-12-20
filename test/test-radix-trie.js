@@ -33,6 +33,15 @@ describe('RadixTrie', () => {
       expect(trie.get('g').get('c')).toBeInstanceOf(RadixTrie)
       expect(trie.get('g').get('c').get('e')).toBe(otherLeaf)
     })
+
+    it('keeps the parent reachable when a shorter hotkey replaces its only branch', () => {
+      const trie = new RadixTrie()
+      trie.insert(['g', 'c', 'e'])
+      const leaf = trie.insert(['g', 'c'])
+
+      expect(trie.get('g').get('c')).toBe(leaf)
+      expect(leaf).toBeInstanceOf(Leaf)
+    })
   })
 
   describe('delete', () => {

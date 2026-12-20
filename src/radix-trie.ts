@@ -42,13 +42,8 @@ export class RadixTrie<T> {
       let nextNode: RadixTrie<T> | Leaf<T> | null = currentNode.get(edge)
       // If we're at the end of this set of edges:
       if (i === edges.length - 1) {
-        // If this end already exists as a RadixTrie, then hose it and replace with a Leaf:
-        if (nextNode instanceof RadixTrie) {
-          currentNode.delete(nextNode)
-          nextNode = null
-        }
-        // If nextNode doesn't exist (or used to be a RadixTrie) then make a Leaf:
-        if (!nextNode) {
+        // Replace a longer sequence in place. Deleting its branch first can prune currentNode.
+        if (!nextNode || nextNode instanceof RadixTrie) {
           nextNode = new Leaf(currentNode)
           currentNode.children[edge] = nextNode
         }
