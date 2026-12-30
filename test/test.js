@@ -430,6 +430,35 @@ describe('hotkey', function () {
       expect(elementsActivated).toEqual(['checkbox'])
     })
 
+    it('moves focus with the selected radio in a group', function () {
+      setHTML(`
+        <input type="radio" name="rating" checked>
+        <input type="radio" name="rating" data-hotkey="b">
+      `)
+      const [first, second] = document.querySelectorAll('input')
+      first.focus()
+
+      first.dispatchEvent(new KeyboardEvent('keydown', {key: 'b', bubbles: true}))
+
+      expect(second.checked).toBe(true)
+      expect(document.activeElement).toBe(second)
+    })
+
+    it('keeps focus and selection when radio activation is cancelled', function () {
+      setHTML(`
+        <input type="radio" name="rating" checked>
+        <input type="radio" name="rating" data-hotkey="b">
+      `)
+      const [first, second] = document.querySelectorAll('input')
+      first.focus()
+      second.addEventListener('hotkey-fire', event => event.preventDefault())
+
+      first.dispatchEvent(new KeyboardEvent('keydown', {key: 'b', bubbles: true}))
+
+      expect(first.checked).toBe(true)
+      expect(document.activeElement).toBe(first)
+    })
+
     it('will activate radio button input elements that have a hotkey attribute', async () => {
       setHTML('<input type="radio" id="radio" data-hotkey="a">')
 

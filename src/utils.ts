@@ -28,6 +28,7 @@ export function fireDeterminedAction(el: HTMLElement, path: readonly NormalizedH
   if (isFormField(el)) {
     el.focus()
   } else {
+    if (el instanceof HTMLInputElement && el.type === 'radio') el.focus()
     el.click()
   }
 }
